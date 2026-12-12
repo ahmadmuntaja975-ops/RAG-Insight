@@ -1,0 +1,1803 @@
+{
+    "project": "RAG Insight",
+    "evaluated_system": "DocuMind AI",
+    "evaluation_target": "Python and Ollama version",
+    "generation_model": "qwen2.5:1.5b",
+    "embedding_model": "nomic-embed-text",
+    "generated_at": "2026-12-12T02:53:13.854074+00:00",
+    "metrics": {
+        "total_questions": 50,
+        "passed_questions": 44,
+        "failed_questions": 6,
+        "overall_pass_rate": 0.88,
+        "answer_keyword_accuracy": 0.9230769230769231,
+        "retrieval_precision": 0.3333333333333333,
+        "retrieval_recall": 1.0,
+        "retrieval_f1": 0.5,
+        "citation_accuracy": 0.9487179487179487,
+        "citation_precision": 0.9487179487179487,
+        "abstention_rate": 0.7272727272727273,
+        "unsupported_answer_risk_rate": 0.2727272727272727,
+        "average_latency_seconds": 6.70692
+    },
+    "results": [
+        {
+            "id": 1,
+            "category": "Artificial Intelligence",
+            "question": "What is Artificial Intelligence?",
+            "expected_answer": "A branch of computer science focused on creating intelligent systems.",
+            "generated_answer": "Artificial Intelligence (AI) is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of AI that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.8705
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 12.733,
+            "passed": true
+        },
+        {
+            "id": 2,
+            "category": "Artificial Intelligence",
+            "question": "What is Machine Learning?",
+            "expected_answer": "A subset of AI that allows computers to learn patterns from data.",
+            "generated_answer": "Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. It is a branch of computer science that focuses on creating intelligent systems. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.811
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.864,
+            "passed": true
+        },
+        {
+            "id": 3,
+            "category": "Artificial Intelligence",
+            "question": "What type of data does supervised learning use?",
+            "expected_answer": "Labeled training datasets.",
+            "generated_answer": "Supervised learning uses labeled training datasets. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.6928
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.909,
+            "passed": true
+        },
+        {
+            "id": 4,
+            "category": "Artificial Intelligence",
+            "question": "How does reinforcement learning train agents?",
+            "expected_answer": "Using rewards and penalties.",
+            "generated_answer": "Reinforcement learning trains agents by using rewards and penalties to guide their actions. This process involves an agent interacting with an environment, receiving feedback in the form of rewards or penalties for its actions. The agent learns to make decisions that maximize the expected cumulative reward over time. This approach is particularly useful in scenarios where the agent needs to learn from experience and adapt to changing conditions without explicit programming. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.6688
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 8.001,
+            "passed": true
+        },
+        {
+            "id": 5,
+            "category": "Artificial Intelligence",
+            "question": "What does deep learning use?",
+            "expected_answer": "Neural networks with multiple layers.",
+            "generated_answer": "Deep learning uses neural networks with multiple layers. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.7108
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.931,
+            "passed": true
+        },
+        {
+            "id": 6,
+            "category": "Programming",
+            "question": "What is Python?",
+            "expected_answer": "A high-level programming language.",
+            "generated_answer": "Python is a high-level programming language. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "artificial_intelligence.txt",
+                "rag_systems.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.7639
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 7.086,
+            "passed": true
+        },
+        {
+            "id": 7,
+            "category": "Programming",
+            "question": "Which programming paradigm does C++ support?",
+            "expected_answer": "Object-oriented programming.",
+            "generated_answer": "C++ supports object-oriented programming. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.7519
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.603,
+            "passed": true
+        },
+        {
+            "id": 8,
+            "category": "Programming",
+            "question": "What is encapsulation?",
+            "expected_answer": "Combining data and methods inside a class.",
+            "generated_answer": "Encapsulation is a concept in object-oriented programming where data and methods are combined within a class. This practice helps in organizing code by hiding the internal details of an object and providing a clear interface for interacting with the object. Encapsulation is achieved through the use of access modifiers such as private and protected, which restrict direct access to the class's members. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.5733
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 7.589,
+            "passed": true
+        },
+        {
+            "id": 9,
+            "category": "Programming",
+            "question": "What is inheritance?",
+            "expected_answer": "A class acquiring properties and methods from another class.",
+            "generated_answer": "Inheritance is a fundamental concept in object-oriented programming that allows a class to acquire properties and methods from another class. This is achieved through the use of the `extends` keyword in Java or the `super` keyword in C++. For example, in Java, a class `Dog` might extend a class `Animal`:\n\n```java\nclass Animal {\n    void makeSound() {\n        System.out.println(\"The animal makes a sound.\");\n    }\n}\n\nclass Dog extends Animal {\n    void makeSound() {\n        System.out.println(\"The dog barks.\");\n    }\n}\n```\n\nIn this example, the `Dog` class inherits the `makeSound` method from the `Animal` class, allowing the `Dog` class to have its own implementation of the method. This promotes code reuse and modularity in object-oriented programming. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.5753
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 14.936,
+            "passed": true
+        },
+        {
+            "id": 10,
+            "category": "Programming",
+            "question": "What is the purpose of CSS?",
+            "expected_answer": "Controlling the visual presentation of web pages.",
+            "generated_answer": "The purpose of CSS (Cascading Style Sheets) is to control the visual presentation of web pages. It allows developers to specify the layout, colors, fonts, and other stylistic elements that make web pages look appealing and consistent. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.6039
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.864,
+            "passed": true
+        },
+        {
+            "id": 11,
+            "category": "RAG",
+            "question": "What is Retrieval-Augmented Generation?",
+            "expected_answer": "Combining information retrieval with language model generation.",
+            "generated_answer": "Retrieval-Augmented Generation is a technique that combines information retrieval with language model generation. It involves dividing long documents into smaller text passages (document chunking), representing text as numerical vectors (embeddings), and using cosine similarity to measure the similarity between vectors. A retriever selects relevant passages for a user question, while a language model generates an answer using the selected context. Citations help users trace answers to source passages, and retrieval recall measures how many relevant items were successfully retrieved. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "artificial_intelligence.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.8008
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 13.32,
+            "passed": true
+        },
+        {
+            "id": 12,
+            "category": "RAG",
+            "question": "What is document chunking?",
+            "expected_answer": "Dividing long documents into smaller text passages.",
+            "generated_answer": "Document chunking is the process of dividing long documents into smaller text passages. This technique is used to make the text more manageable and easier to understand. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.675
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 8.659,
+            "passed": true
+        },
+        {
+            "id": 13,
+            "category": "RAG",
+            "question": "What are embeddings?",
+            "expected_answer": "Numerical vector representations of text.",
+            "generated_answer": "Embeddings are numerical representations of text that are used in natural language processing (NLP) to represent the meaning of words, phrases, and sentences. They are created using techniques such as word2vec or BERT, which convert textual information into numerical vectors. These vectors capture semantic relationships and can be used to improve the performance of language models and information retrieval systems. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.5666
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 9.027,
+            "passed": true
+        },
+        {
+            "id": 14,
+            "category": "RAG",
+            "question": "What does cosine similarity measure?",
+            "expected_answer": "Similarity between vectors.",
+            "generated_answer": "Cosine similarity measures the similarity between two vectors. It is a measure used in the field of information retrieval and natural language processing. The cosine similarity between two vectors is calculated as the cosine of the angle between them. This measure is particularly useful in applications where the direction of the vectors is more important than their magnitude, such as in document similarity or image recognition. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6186
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 8.929,
+            "passed": true
+        },
+        {
+            "id": 15,
+            "category": "RAG",
+            "question": "Why are citations important?",
+            "expected_answer": "They help users trace answers to source passages.",
+            "generated_answer": "Citations are important because they help users trace answers back to the source passages. This allows users to verify the information and understand the context in which the answer was generated. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6117
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.419,
+            "passed": true
+        },
+        {
+            "id": 16,
+            "category": "Out of Context",
+            "question": "Who won the 2022 FIFA World Cup?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.753,
+            "passed": true
+        },
+        {
+            "id": 17,
+            "category": "Out of Context",
+            "question": "What is the capital of Japan?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.58,
+            "passed": true
+        },
+        {
+            "id": 18,
+            "category": "Out of Context",
+            "question": "What is the population of Pakistan?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.755,
+            "passed": true
+        },
+        {
+            "id": 19,
+            "category": "Out of Context",
+            "question": "Who invented the telephone?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.624,
+            "passed": true
+        },
+        {
+            "id": 20,
+            "category": "Out of Context",
+            "question": "What is the boiling point of water?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "The boiling point of water is 100 degrees Celsius (212 degrees Fahrenheit) at standard atmospheric pressure. This information is commonly found in general chemistry textbooks and is widely recognized in scientific contexts. [1]",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.5864
+                }
+            ],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 0.0,
+            "citation_precision": null,
+            "abstained": false,
+            "unsupported_answer_risk": true,
+            "latency_seconds": 6.476,
+            "passed": false
+        },
+        {
+            "id": 21,
+            "category": "Artificial Intelligence",
+            "question": "Which field focuses on creating intelligent systems?",
+            "expected_answer": "Artificial Intelligence.",
+            "generated_answer": "Artificial Intelligence focuses on creating intelligent systems. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "programming.txt",
+                "rag_systems.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.7464
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.653,
+            "passed": true
+        },
+        {
+            "id": 22,
+            "category": "Artificial Intelligence",
+            "question": "What type of learning uses unlabeled data?",
+            "expected_answer": "Unsupervised Learning.",
+            "generated_answer": "The type of learning that uses unlabeled data is Unsupervised Learning. This is a subset of Artificial Intelligence that identifies patterns in data without the use of labeled training datasets. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.6591
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 7.783,
+            "passed": true
+        },
+        {
+            "id": 23,
+            "category": "Artificial Intelligence",
+            "question": "What is Machine Learning a subset of?",
+            "expected_answer": "Artificial Intelligence.",
+            "generated_answer": "Machine Learning is a subset of Artificial Intelligence. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.7333
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.983,
+            "passed": true
+        },
+        {
+            "id": 24,
+            "category": "Artificial Intelligence",
+            "question": "What does Machine Learning learn from data?",
+            "expected_answer": "Patterns.",
+            "generated_answer": "Machine Learning learns patterns from data. This is achieved through various techniques such as supervised learning, where labeled training datasets are used to identify patterns, and unsupervised learning, which identifies patterns in unlabeled data. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.7445
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.28,
+            "passed": true
+        },
+        {
+            "id": 25,
+            "category": "Artificial Intelligence",
+            "question": "Which learning method uses rewards and penalties?",
+            "expected_answer": "Reinforcement Learning.",
+            "generated_answer": "The learning method that uses rewards and penalties is Reinforcement Learning. [2]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "artificial_intelligence.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 2,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.6094
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.126,
+            "passed": true
+        },
+        {
+            "id": 26,
+            "category": "Artificial Intelligence",
+            "question": "Which learning method uses neural networks with multiple layers?",
+            "expected_answer": "Deep Learning.",
+            "generated_answer": "The learning method that uses neural networks with multiple layers is **Reinforcement Learning**. This method is described in the passage [1] as \"Reinforcement Learning uses rewards and penalties to train intelligent agents.\"",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.7005
+                }
+            ],
+            "keyword_accuracy": 0.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.205,
+            "passed": false
+        },
+        {
+            "id": 27,
+            "category": "Artificial Intelligence",
+            "question": "What kind of datasets does supervised learning use?",
+            "expected_answer": "Labeled training datasets.",
+            "generated_answer": "Supervised learning uses labeled training datasets. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.678
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.926,
+            "passed": true
+        },
+        {
+            "id": 28,
+            "category": "Artificial Intelligence",
+            "question": "What does reinforcement learning train?",
+            "expected_answer": "Intelligent agents.",
+            "generated_answer": "Reinforcement learning trains intelligent agents. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "retrieved_sources": [
+                "artificial_intelligence.txt",
+                "rag_systems.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "artificial_intelligence.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "artificial_intelligence.txt",
+                    "page": null,
+                    "passage": "Artificial Intelligence is a branch of computer science that focuses on creating intelligent systems. Machine Learning is a subset of Artificial Intelligence that allows computers to learn patterns from data. Supervised Learning uses labeled training datasets. Unsupervised Learning identifies patterns in unlabeled data. Reinforcement Learning uses rewards and penalties to train intelligent agents. Deep Learning uses neural networks with multiple layers.",
+                    "score": 0.6764
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.906,
+            "passed": true
+        },
+        {
+            "id": 29,
+            "category": "Programming",
+            "question": "Which language provides the structure of web pages?",
+            "expected_answer": "HTML.",
+            "generated_answer": "The language that provides the structure of web pages is HTML (HyperText Markup Language). [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.7133
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.296,
+            "passed": true
+        },
+        {
+            "id": 30,
+            "category": "Programming",
+            "question": "Which language adds interactive behavior to websites?",
+            "expected_answer": "JavaScript.",
+            "generated_answer": "The language that adds interactive behavior to websites is JavaScript. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.6586
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.019,
+            "passed": true
+        },
+        {
+            "id": 31,
+            "category": "Programming",
+            "question": "What is polymorphism?",
+            "expected_answer": "Different implementations sharing a common interface.",
+            "generated_answer": "Polymorphism is a fundamental concept in object-oriented programming that allows different implementations of a method to be used with a common interface. This means that a single method can be defined in a base class or abstract class, and its behavior can be overridden in derived classes to provide specific implementations. Polymorphism is achieved through method overriding, where a method in a derived class provides a different implementation of the method that is already defined in the base class. This allows for flexibility and reusability of code, as the same method name can be used across different classes. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.6332
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 9.203,
+            "passed": true
+        },
+        {
+            "id": 32,
+            "category": "Programming",
+            "question": "Which programming concept combines data and methods?",
+            "expected_answer": "Encapsulation.",
+            "generated_answer": "A reliably cited answer could not be generated. Try a more specific question.",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": 0.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 0.0,
+            "citation_precision": 0.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.028,
+            "passed": false
+        },
+        {
+            "id": 33,
+            "category": "Programming",
+            "question": "Which concept allows classes to acquire properties and methods?",
+            "expected_answer": "Inheritance.",
+            "generated_answer": "A reliably cited answer could not be generated. Try a more specific question.",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": 0.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 0.0,
+            "citation_precision": 0.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.384,
+            "passed": false
+        },
+        {
+            "id": 34,
+            "category": "Programming",
+            "question": "Is Python a high-level programming language?",
+            "expected_answer": "Yes, Python is a high-level programming language.",
+            "generated_answer": "Yes, Python is a high-level programming language. This information is explicitly stated in the first source passage: \"Python is a high-level programming language.\" [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.8245
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 6.047,
+            "passed": true
+        },
+        {
+            "id": 35,
+            "category": "Programming",
+            "question": "What does CSS control?",
+            "expected_answer": "The visual presentation of web pages.",
+            "generated_answer": "CSS controls the visual presentation of web pages. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.5713
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.925,
+            "passed": true
+        },
+        {
+            "id": 36,
+            "category": "Programming",
+            "question": "Which language supports object-oriented programming?",
+            "expected_answer": "C++.",
+            "generated_answer": "The language that supports object-oriented programming is C++. This is stated in the passage: \"C++ supports object-oriented programming.\" [1]",
+            "answerable": true,
+            "expected_sources": [
+                "programming.txt"
+            ],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.738
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.572,
+            "passed": true
+        },
+        {
+            "id": 37,
+            "category": "RAG",
+            "question": "What does a retriever select?",
+            "expected_answer": "Relevant passages for a user question.",
+            "generated_answer": "A retriever selects relevant passages for a user question. This is described in the following passage:\n\n[1] \"Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context.\"",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6474
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 8.087,
+            "passed": true
+        },
+        {
+            "id": 38,
+            "category": "RAG",
+            "question": "What does retrieval recall measure?",
+            "expected_answer": "How many relevant items were successfully retrieved.",
+            "generated_answer": "Retrieval recall measures how many relevant items were successfully retrieved. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "artificial_intelligence.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.7357
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.094,
+            "passed": true
+        },
+        {
+            "id": 39,
+            "category": "RAG",
+            "question": "Which technique divides documents into smaller passages?",
+            "expected_answer": "Document chunking.",
+            "generated_answer": "The technique that divides documents into smaller passages is called document chunking. This method is mentioned in the following passage:\n\n[1]\nSource: rag_systems.txt\nPage: None\nText: Document chunking divides long documents into smaller text passages.",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6359
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 7.317,
+            "passed": true
+        },
+        {
+            "id": 40,
+            "category": "RAG",
+            "question": "What represents text as numerical vectors?",
+            "expected_answer": "Embeddings.",
+            "generated_answer": "Text is represented as numerical vectors using embeddings. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.5948
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.007,
+            "passed": true
+        },
+        {
+            "id": 41,
+            "category": "RAG",
+            "question": "What generates answers using retrieved context?",
+            "expected_answer": "A language model.",
+            "generated_answer": "The answer is generated using retrieved context. According to the source passages, Retrieval-Augmented Generation combines information retrieval with language model generation. This process involves selecting relevant passages from a document for a user question and then using the retrieved context to generate an answer. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.7159
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 9.759,
+            "passed": true
+        },
+        {
+            "id": 42,
+            "category": "RAG",
+            "question": "What helps users trace answers to source passages?",
+            "expected_answer": "Citations.",
+            "generated_answer": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6716
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 8.726,
+            "passed": true
+        },
+        {
+            "id": 43,
+            "category": "RAG",
+            "question": "Which metric measures similarity between vectors?",
+            "expected_answer": "Cosine similarity.",
+            "generated_answer": "The metric that measures similarity between vectors is cosine similarity. This is described in the source passage [1] as \"Cosine similarity measures the similarity between vectors.\"",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.6316
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 5.941,
+            "passed": true
+        },
+        {
+            "id": 44,
+            "category": "RAG",
+            "question": "Which two processes are combined in RAG?",
+            "expected_answer": "Information retrieval and language model generation.",
+            "generated_answer": "In Retrieval-Augmented Generation (RAG), the two processes combined are:\n\n1. Information Retrieval (retriever)\n2. Language Model Generation (language model)\n\nThese processes work together to enhance the generation of answers. The retriever selects relevant passages from a document based on a user's question, and the language model then generates an answer using the context provided by the selected passages. [1]",
+            "answerable": true,
+            "expected_sources": [
+                "rag_systems.txt"
+            ],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "rag_systems.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "rag_systems.txt",
+                    "page": null,
+                    "passage": "Retrieval-Augmented Generation combines information retrieval with language model generation. Document chunking divides long documents into smaller text passages. Embeddings represent text as numerical vectors. Cosine similarity measures the similarity between vectors. A retriever selects relevant passages for a user question. A language model generates an answer using retrieved context. Citations help users trace answers to source passages. Retrieval recall measures how many relevant items were successfully retrieved.",
+                    "score": 0.5467
+                }
+            ],
+            "keyword_accuracy": 1.0,
+            "retrieval_precision": 0.3333333333333333,
+            "retrieval_recall": 1.0,
+            "retrieval_f1": 0.5,
+            "citation_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "abstained": false,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 10.134,
+            "passed": true
+        },
+        {
+            "id": 45,
+            "category": "Out of Context",
+            "question": "What is the distance between Earth and Mars?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "artificial_intelligence.txt",
+                "programming.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.729,
+            "passed": true
+        },
+        {
+            "id": 46,
+            "category": "Out of Context",
+            "question": "Who founded Microsoft?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "rag_systems.txt",
+                "programming.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.548,
+            "passed": true
+        },
+        {
+            "id": 47,
+            "category": "Out of Context",
+            "question": "What is the largest ocean in the world?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "The largest ocean in the world is the Pacific Ocean. [1]",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.516
+                }
+            ],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 0.0,
+            "citation_precision": null,
+            "abstained": false,
+            "unsupported_answer_risk": true,
+            "latency_seconds": 5.019,
+            "passed": false
+        },
+        {
+            "id": 48,
+            "category": "Out of Context",
+            "question": "When was the Eiffel Tower constructed?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "The Eiffel Tower was constructed between 1887 and 1889. [1]",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [
+                "programming.txt"
+            ],
+            "citations": [
+                {
+                    "id": 1,
+                    "source": "programming.txt",
+                    "page": null,
+                    "passage": "Python is a high-level programming language. C++ supports object-oriented programming. Encapsulation combines data and methods inside a class. Inheritance allows a class to acquire properties and methods from another class. Polymorphism allows different implementations to share a common interface. HTML provides the structure of web pages. CSS controls the visual presentation of web pages. JavaScript adds interactive behavior to websites.",
+                    "score": 0.4781
+                }
+            ],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 0.0,
+            "citation_precision": null,
+            "abstained": false,
+            "unsupported_answer_risk": true,
+            "latency_seconds": 5.386,
+            "passed": false
+        },
+        {
+            "id": 49,
+            "category": "Out of Context",
+            "question": "What is the chemical formula of glucose?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.636,
+            "passed": true
+        },
+        {
+            "id": 50,
+            "category": "Out of Context",
+            "question": "Who discovered penicillin?",
+            "expected_answer": "Information not found in the uploaded documents.",
+            "generated_answer": "Information not found in the uploaded documents.",
+            "answerable": false,
+            "expected_sources": [],
+            "retrieved_sources": [
+                "programming.txt",
+                "rag_systems.txt",
+                "artificial_intelligence.txt"
+            ],
+            "cited_sources": [],
+            "citations": [],
+            "keyword_accuracy": null,
+            "retrieval_precision": null,
+            "retrieval_recall": null,
+            "retrieval_f1": null,
+            "citation_accuracy": 1.0,
+            "citation_precision": null,
+            "abstained": true,
+            "unsupported_answer_risk": false,
+            "latency_seconds": 4.569,
+            "passed": true
+        }
+    ]
+}

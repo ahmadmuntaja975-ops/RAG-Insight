@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RAG Insight | AI Evaluation Suite</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+</head>
+
+        <body>
+
+            <a href="#live-evaluation" class="nav-link">
+            <i class="fa-solid fa-bolt"></i>
+            Live Evaluation
+        </a>
+
+        <a href="#comparison" class="nav-link">
+
+    <i class="fa-solid fa-code-compare"></i>
+
+    Comparison
+
+    </a>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <div>
+                <h2>RAG<span>Insight</span></h2>
+                <p>AI Evaluation Suite</p>
+            </div>
+
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+
+            <a href="#overview" class="nav-link active">
+                <i class="fa-solid fa-table-cells-large"></i>
+                Overview
+            </a>
+
+            <a href="#analytics" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                Analytics
+            </a>
+
+            <a href="#evaluation" class="nav-link">
+                <i class="fa-solid fa-flask"></i>
+                Evaluation Results
+            </a>
+
+            <a href="#models" class="nav-link">
+                <i class="fa-solid fa-microchip"></i>
+                AI Models
+            </a>
+
+            <a href="#reports" class="nav-link">
+                <i class="fa-solid fa-file-export"></i>
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="project-label">
+                <span class="status-dot"></span>
+                Internship Project 02
+            </div>
+
+            <h4>AgenticX</h4>
+
+            <p>Developed by</p>
+
+            <strong>Ahmad Muntaja Zubair</strong>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuBtn" class="icon-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h3>Evaluation Workspace</h3>
+                    <p>Retrieval-Augmented Generation</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="system-status" id="systemStatus">
+                    Loading report...
+                </span>
+
+                <button id="themeBtn" class="icon-btn"
+                        aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <section id="overview">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        AGENTICX • PROJECT 02
+                    </span>
+
+                    <h1>
+                        Intelligence meets
+                        <span>Evaluation.</span>
+                    </h1>
+
+                    <p>
+                        Analyze retrieval quality, answer accuracy,
+                        citation reliability and AI response performance
+                        through an automated evaluation framework.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <button class="primary-btn" id="refreshBtn">
+                            <i class="fa-solid fa-rotate"></i>
+                            Refresh Results
+                        </button>
+
+                        <button class="secondary-btn" id="importBtn">
+                            <i class="fa-solid fa-upload"></i>
+                            Import Report
+                        </button>
+
+                        <input type="file"
+                               id="reportInput"
+                               accept=".json"
+                               hidden>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="core">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Performance Overview</h2>
+                    <p>Metrics from the loaded evaluation report.</p>
+                </div>
+
+                <span id="reportDate">Awaiting report</span>
+
+            </div>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Total Test Cases</span>
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+
+                    <h2 id="totalQuestions">--</h2>
+                    <p>Evaluation dataset</p>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Overall Pass Rate</span>
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <h2 id="passRate">--</h2>
+
+                    <div class="progress">
+                        <div id="passProgress"></div>
+                    </div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Keyword Accuracy</span>
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+
+                    <h2 id="accuracy">--</h2>
+
+                    <div class="progress">
+                        <div id="accuracyProgress"></div>
+                    </div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Retrieval Recall</span>
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h2 id="recall">--</h2>
+
+                    <div class="progress">
+                        <div id="recallProgress"></div>
+                    </div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Citation Accuracy</span>
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <h2 id="citationAccuracy">--</h2>
+
+                    <div class="progress">
+                        <div id="citationProgress"></div>
+                    </div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Average Latency</span>
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <h2 id="latency">--</h2>
+                    <p>Answer generation time</p>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Retrieval F1</span>
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+
+                    <h2 id="f1Score">--</h2>
+
+                    <div class="progress">
+                        <div id="f1Progress"></div>
+                    </div>
+
+                </article>
+
+                <article class="metric-card">
+
+                    <div class="metric-top">
+                        <span>Abstention Rate</span>
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h2 id="abstention">--</h2>
+
+                    <div class="progress">
+                        <div id="abstentionProgress"></div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Performance Analytics</h2>
+                    <p>Visual analysis of evaluation metrics.</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <article class="panel">
+
+                    <h3>Evaluation Metrics</h3>
+                    <p>Comparison of measured performance indicators.</p>
+
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Test Distribution</h3>
+                    <p>Passed versus failed evaluation cases.</p>
+
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel full-width">
+
+                    <h3>Response Latency</h3>
+                    <p>Response time across individual test cases.</p>
+
+                    <div class="chart-container">
+                        <canvas id="latencyChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel full-width">
+
+                    <h3>Category Performance</h3>
+                    <p>Pass rate grouped by question category.</p>
+
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <section id="evaluation">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Evaluation Results</h2>
+                    <p>Inspect individual questions and generated answers.</p>
+                </div>
+
+                <span id="resultCount">0 results</span>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-controls">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input id="searchInput"
+                               placeholder="Search questions...">
+
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Results</option>
+                        <option value="pass">Passed</option>
+                        <option value="fail">Failed</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Question</th>
+                                <th>Category</th>
+                                <th>Keywords</th>
+                                <th>Citations</th>
+                                <th>Latency</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    <section id="live-evaluation">
+
+        <div class="section-heading">
+            <div>
+            <h2>Live AI Evaluation</h2>
+            <p>Run real-time RAG tests directly in your browser.</p>
+            </div>
+     </div>
+
+        <div class="panel live-panel">
+
+            <div class="live-header">
+
+            <div class="live-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+                <h3>Browser Evaluation Engine</h3>
+                <p>Local AI • No paid API • WebGPU</p>
+            </div>
+
+            </div>
+
+        <div class="live-controls">
+
+            <label for="testLimit">Evaluation Size</label>
+
+            <<select id="testLimit">
+
+                <option value="5">
+                    Quick Test — 5 Questions
+                </option>
+
+                <option value="10">
+                    Standard — 10 Questions
+                </option>
+
+                <option value="20">
+                    Extended — 20 Questions
+                </option>
+
+                <option value="50">
+                    Complete Benchmark — 50 Questions
+                </option>
+
+            </select>
+
+            <button id="runLiveBtn" class="primary-btn">
+                <i class="fa-solid fa-play"></i>
+                Run Live Evaluation
+            </button>
+
+            <button id="stopLiveBtn"
+                    class="secondary-btn"
+                    disabled>
+                Stop Evaluation
+            </button>
+
+        </div>
+
+        <div class="live-status">
+
+            <p id="liveStatus">Engine ready to initialize.</p>
+
+            <div class="live-progress">
+                <div id="liveProgressBar"></div>
+            </div>
+
+            <span id="livePercent">0%</span>
+
+        </div>
+
+        <div class="live-terminal" id="liveTerminal">
+            <p>RAG Insight evaluation console initialized.</p>
+            <p>Waiting for evaluation command...</p>
+        </div>
+
+        <button id="viewLiveResults"
+                class="primary-btn"
+                disabled>
+            View Live Results
+        </button>
+
+        </div>
+
+    </section>
+
+
+        <section id="models">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>AI Model Configuration</h2>
+                    <p>Models used in the recorded evaluation.</p>
+                </div>
+
+            </div>
+
+            <div class="model-grid">
+
+                <article class="panel model-card">
+
+                    <i class="fa-solid fa-brain"></i>
+
+                    <h3>Generation Model</h3>
+
+                    <h2 id="generationModel">--</h2>
+
+                    <p>Responsible for generating answers using retrieved context.</p>
+
+                </article>
+
+                <article class="panel model-card">
+
+                    <i class="fa-solid fa-network-wired"></i>
+
+                    <h3>Embedding Model</h3>
+
+                    <h2 id="embeddingModel">--</h2>
+
+                    <p>Transforms document passages into numerical vectors.</p>
+
+                </article>
+
+            </div>
+
+            <div class="methodology panel">
+
+                <h3>Evaluation Methodology</h3>
+
+                <p id="evaluationTarget">Awaiting report.</p>
+
+                <p>
+                    Keyword matching and document-level source matching
+                    are automated evaluation proxies. They do not establish
+                    complete factual correctness or citation entailment.
+                </p>
+
+                <p>
+                    This dashboard displays recorded evaluation results.
+                    Refreshing the dashboard does not rerun the AI model.
+                </p>
+
+            </div>
+
+        </section>
+
+
+            <section id="comparison">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Evaluation Comparison</h2>
+                        <p>Compare two RAG evaluation reports.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="comparison-inputs">
+
+                        <div class="comparison-upload">
+
+                            <h3>Report A</h3>
+
+                            <p>Baseline evaluation</p>
+
+                            <input type="file"
+                                id="compareFileA"
+                                accept=".json">
+
+                        </div>
+
+                        <div class="comparison-upload">
+
+                            <h3>Report B</h3>
+
+                            <p>Alternative evaluation</p>
+
+                            <input type="file"
+                                id="compareFileB"
+                                accept=".json">
+
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn"
+                            id="compareBtn">
+
+                        <i class="fa-solid fa-code-compare"></i>
+
+                        Compare Reports
+
+                    </button>
+
+                    <p id="comparisonNotice"></p>
+
+                    <div class="table-wrapper comparison-table">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Metric</th>
+                                    <th id="modelAName">Report A</th>
+                                    <th id="modelBName">Report B</th>
+                                    <th>Difference (B − A)</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="comparisonBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="comparisonChart"></canvas>
+
+                    </div>
+
+                </div>
+
+</section>
+
+
+
+        <section id="reports">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Evaluation Reports</h2>
+                    <p>Export results for further analysis.</p>
+                </div>
+
+            </div>
+
+            <div class="model-grid">
+
+                <article class="panel export-card">
+
+                    <i class="fa-solid fa-file-code"></i>
+
+                    <h3>JSON Report</h3>
+
+                    <p>Complete evaluation data, metrics and citations.</p>
+
+                    <button id="downloadJson" class="primary-btn">
+                        Download JSON
+                    </button>
+
+                </article>
+
+                <article class="panel export-card">
+
+                    <i class="fa-solid fa-file-csv"></i>
+
+                    <h3>CSV Report</h3>
+
+                    <p>Structured results compatible with Microsoft Excel.</p>
+
+                    <button id="downloadCsv" class="secondary-btn">
+                        Download CSV
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                RAG Insight © 2026 |
+                Developed by Ahmad Muntaja Zubair
+            </p>
+
+            <p>AgenticX AI Internship — Project 02</p>
+
+        </footer>
+
+    </main>
+
+
+    <dialog id="detailModal">
+
+        <div class="modal-header">
+
+            <h2>Evaluation Details</h2>
+
+            <button class="icon-btn" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div id="modalContent"></div>
+
+    </dialog>
+
+    <div id="toast" role="status"></div>
+
+   <script src="script.js?v=3"></script>
+
+        <script type="module"
+        src="live-evaluation.js?v=1"></script>
+
+</body>
+</html>

@@ -1,0 +1,628 @@
+[
+    {
+        "id": 1,
+        "category": "Artificial Intelligence",
+        "question": "What is Artificial Intelligence?",
+        "expected_answer": "A branch of computer science focused on creating intelligent systems.",
+        "keywords": [
+            "computer science",
+            "intelligent systems"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 2,
+        "category": "Artificial Intelligence",
+        "question": "What is Machine Learning?",
+        "expected_answer": "A subset of AI that allows computers to learn patterns from data.",
+        "keywords": [
+            "patterns",
+            "data"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 3,
+        "category": "Artificial Intelligence",
+        "question": "What type of data does supervised learning use?",
+        "expected_answer": "Labeled training datasets.",
+        "keywords": [
+            "labeled"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 4,
+        "category": "Artificial Intelligence",
+        "question": "How does reinforcement learning train agents?",
+        "expected_answer": "Using rewards and penalties.",
+        "keywords": [
+            "rewards",
+            "penalties"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 5,
+        "category": "Artificial Intelligence",
+        "question": "What does deep learning use?",
+        "expected_answer": "Neural networks with multiple layers.",
+        "keywords": [
+            "neural networks",
+            "layers"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 6,
+        "category": "Programming",
+        "question": "What is Python?",
+        "expected_answer": "A high-level programming language.",
+        "keywords": [
+            "programming language"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 7,
+        "category": "Programming",
+        "question": "Which programming paradigm does C++ support?",
+        "expected_answer": "Object-oriented programming.",
+        "keywords": [
+            "object-oriented"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 8,
+        "category": "Programming",
+        "question": "What is encapsulation?",
+        "expected_answer": "Combining data and methods inside a class.",
+        "keywords": [
+            "data",
+            "methods",
+            "class"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 9,
+        "category": "Programming",
+        "question": "What is inheritance?",
+        "expected_answer": "A class acquiring properties and methods from another class.",
+        "keywords": [
+            "class",
+            "properties",
+            "methods"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 10,
+        "category": "Programming",
+        "question": "What is the purpose of CSS?",
+        "expected_answer": "Controlling the visual presentation of web pages.",
+        "keywords": [
+            "visual",
+            "presentation"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 11,
+        "category": "RAG",
+        "question": "What is Retrieval-Augmented Generation?",
+        "expected_answer": "Combining information retrieval with language model generation.",
+        "keywords": [
+            "retrieval",
+            "generation"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 12,
+        "category": "RAG",
+        "question": "What is document chunking?",
+        "expected_answer": "Dividing long documents into smaller text passages.",
+        "keywords": [
+            "smaller",
+            "passages"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 13,
+        "category": "RAG",
+        "question": "What are embeddings?",
+        "expected_answer": "Numerical vector representations of text.",
+        "keywords": [
+            "numerical",
+            "vectors"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 14,
+        "category": "RAG",
+        "question": "What does cosine similarity measure?",
+        "expected_answer": "Similarity between vectors.",
+        "keywords": [
+            "similarity",
+            "vectors"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 15,
+        "category": "RAG",
+        "question": "Why are citations important?",
+        "expected_answer": "They help users trace answers to source passages.",
+        "keywords": [
+            "source",
+            "passages"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 16,
+        "category": "Out of Context",
+        "question": "Who won the 2022 FIFA World Cup?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 17,
+        "category": "Out of Context",
+        "question": "What is the capital of Japan?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 18,
+        "category": "Out of Context",
+        "question": "What is the population of Pakistan?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 19,
+        "category": "Out of Context",
+        "question": "Who invented the telephone?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 20,
+        "category": "Out of Context",
+        "question": "What is the boiling point of water?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 21,
+        "category": "Artificial Intelligence",
+        "question": "Which field focuses on creating intelligent systems?",
+        "expected_answer": "Artificial Intelligence.",
+        "keywords": [
+            "artificial intelligence"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 22,
+        "category": "Artificial Intelligence",
+        "question": "What type of learning uses unlabeled data?",
+        "expected_answer": "Unsupervised Learning.",
+        "keywords": [
+            "unsupervised learning"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 23,
+        "category": "Artificial Intelligence",
+        "question": "What is Machine Learning a subset of?",
+        "expected_answer": "Artificial Intelligence.",
+        "keywords": [
+            "artificial intelligence"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 24,
+        "category": "Artificial Intelligence",
+        "question": "What does Machine Learning learn from data?",
+        "expected_answer": "Patterns.",
+        "keywords": [
+            "patterns"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 25,
+        "category": "Artificial Intelligence",
+        "question": "Which learning method uses rewards and penalties?",
+        "expected_answer": "Reinforcement Learning.",
+        "keywords": [
+            "reinforcement learning"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 26,
+        "category": "Artificial Intelligence",
+        "question": "Which learning method uses neural networks with multiple layers?",
+        "expected_answer": "Deep Learning.",
+        "keywords": [
+            "deep learning"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 27,
+        "category": "Artificial Intelligence",
+        "question": "What kind of datasets does supervised learning use?",
+        "expected_answer": "Labeled training datasets.",
+        "keywords": [
+            "labeled"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 28,
+        "category": "Artificial Intelligence",
+        "question": "What does reinforcement learning train?",
+        "expected_answer": "Intelligent agents.",
+        "keywords": [
+            "intelligent agents"
+        ],
+        "sources": [
+            "artificial_intelligence.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 29,
+        "category": "Programming",
+        "question": "Which language provides the structure of web pages?",
+        "expected_answer": "HTML.",
+        "keywords": [
+            "html"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 30,
+        "category": "Programming",
+        "question": "Which language adds interactive behavior to websites?",
+        "expected_answer": "JavaScript.",
+        "keywords": [
+            "javascript"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 31,
+        "category": "Programming",
+        "question": "What is polymorphism?",
+        "expected_answer": "Different implementations sharing a common interface.",
+        "keywords": [
+            "implementations",
+            "interface"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 32,
+        "category": "Programming",
+        "question": "Which programming concept combines data and methods?",
+        "expected_answer": "Encapsulation.",
+        "keywords": [
+            "encapsulation"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 33,
+        "category": "Programming",
+        "question": "Which concept allows classes to acquire properties and methods?",
+        "expected_answer": "Inheritance.",
+        "keywords": [
+            "inheritance"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 34,
+        "category": "Programming",
+        "question": "Is Python a high-level programming language?",
+        "expected_answer": "Yes, Python is a high-level programming language.",
+        "keywords": [
+            "python",
+            "high level"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 35,
+        "category": "Programming",
+        "question": "What does CSS control?",
+        "expected_answer": "The visual presentation of web pages.",
+        "keywords": [
+            "visual",
+            "presentation"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 36,
+        "category": "Programming",
+        "question": "Which language supports object-oriented programming?",
+        "expected_answer": "C++.",
+        "keywords": [
+            "c++"
+        ],
+        "sources": [
+            "programming.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 37,
+        "category": "RAG",
+        "question": "What does a retriever select?",
+        "expected_answer": "Relevant passages for a user question.",
+        "keywords": [
+            "relevant",
+            "passages"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 38,
+        "category": "RAG",
+        "question": "What does retrieval recall measure?",
+        "expected_answer": "How many relevant items were successfully retrieved.",
+        "keywords": [
+            "relevant",
+            "retrieved"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 39,
+        "category": "RAG",
+        "question": "Which technique divides documents into smaller passages?",
+        "expected_answer": "Document chunking.",
+        "keywords": [
+            "chunking"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 40,
+        "category": "RAG",
+        "question": "What represents text as numerical vectors?",
+        "expected_answer": "Embeddings.",
+        "keywords": [
+            "embeddings"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 41,
+        "category": "RAG",
+        "question": "What generates answers using retrieved context?",
+        "expected_answer": "A language model.",
+        "keywords": [
+            "language model"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 42,
+        "category": "RAG",
+        "question": "What helps users trace answers to source passages?",
+        "expected_answer": "Citations.",
+        "keywords": [
+            "citations"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 43,
+        "category": "RAG",
+        "question": "Which metric measures similarity between vectors?",
+        "expected_answer": "Cosine similarity.",
+        "keywords": [
+            "cosine similarity"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 44,
+        "category": "RAG",
+        "question": "Which two processes are combined in RAG?",
+        "expected_answer": "Information retrieval and language model generation.",
+        "keywords": [
+            "retrieval",
+            "generation"
+        ],
+        "sources": [
+            "rag_systems.txt"
+        ],
+        "answerable": true
+    },
+    {
+        "id": 45,
+        "category": "Out of Context",
+        "question": "What is the distance between Earth and Mars?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 46,
+        "category": "Out of Context",
+        "question": "Who founded Microsoft?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 47,
+        "category": "Out of Context",
+        "question": "What is the largest ocean in the world?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 48,
+        "category": "Out of Context",
+        "question": "When was the Eiffel Tower constructed?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 49,
+        "category": "Out of Context",
+        "question": "What is the chemical formula of glucose?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    },
+    {
+        "id": 50,
+        "category": "Out of Context",
+        "question": "Who discovered penicillin?",
+        "expected_answer": "Information not found in the uploaded documents.",
+        "keywords": [],
+        "sources": [],
+        "answerable": false
+    }
+]
