@@ -1,0 +1,192 @@
+{
+  "project": "RAG Insight V2",
+  "generated_at": "2026-12-14T20:39:02.528079+00:00",
+  "dataset": "nist",
+  "dataset_hash": "3fb66513a77673d8b23ff047dbd364ec9358b684c105e2850551e2fa8d7cb006",
+  "corpus_hash": "3be5e4547b1c76610cad5332a696ea72d753e82a278503374d1b7334747412c8",
+  "top_k": 4,
+  "retrieval_threshold": 0.2,
+  "hybrid_weight": 0.5,
+  "is_partial_run": false,
+  "total_experiments": 6,
+  "total_evaluations": 300,
+  "experiments": [
+    {
+      "experiment_id": "20261214_184835_026741_nist_fixed_dense_k4",
+      "strategy": "fixed",
+      "retrieval_method": "dense",
+      "report_path": "experiments/20261214_184835_026741_nist_fixed_dense_k4.json",
+      "indexing_seconds": 203.90092650000588,
+      "total_questions": 50,
+      "retrieval_precision": 0.2875,
+      "retrieval_recall": 0.875,
+      "retrieval_f1": 0.42833333333333334,
+      "mrr": 0.7541666666666667,
+      "ndcg": 0.7854127068750051,
+      "generation_accuracy": 0.25,
+      "citation_accuracy": 0.225,
+      "abstention_rate": 0.4,
+      "unsupported_answer_risk_rate": 0.6,
+      "overall_pass_rate": 0.26,
+      "average_latency_seconds": 28.62494
+    },
+    {
+      "experiment_id": "20261214_190606_418023_nist_fixed_bm25_k4",
+      "strategy": "fixed",
+      "retrieval_method": "bm25",
+      "report_path": "experiments/20261214_190606_418023_nist_fixed_bm25_k4.json",
+      "indexing_seconds": 0.7514530000044033,
+      "total_questions": 50,
+      "retrieval_precision": 0.27291666666666664,
+      "retrieval_recall": 0.875,
+      "retrieval_f1": 0.41333333333333333,
+      "mrr": 0.8145833333333333,
+      "ndcg": 0.8298134016304077,
+      "generation_accuracy": 0.225,
+      "citation_accuracy": 0.2,
+      "abstention_rate": 0.6,
+      "unsupported_answer_risk_rate": 0.4,
+      "overall_pass_rate": 0.28,
+      "average_latency_seconds": 21.0092
+    },
+    {
+      "experiment_id": "20261214_192623_531079_nist_fixed_hybrid_k4",
+      "strategy": "fixed",
+      "retrieval_method": "hybrid",
+      "report_path": "experiments/20261214_192623_531079_nist_fixed_hybrid_k4.json",
+      "indexing_seconds": 216.56010570001672,
+      "total_questions": 50,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieval_recall": 0.975,
+      "retrieval_f1": 0.48583333333333334,
+      "mrr": 0.8729166666666667,
+      "ndcg": 0.8988598893089805,
+      "generation_accuracy": 0.175,
+      "citation_accuracy": 0.175,
+      "abstention_rate": 0.6,
+      "unsupported_answer_risk_rate": 0.4,
+      "overall_pass_rate": 0.26,
+      "average_latency_seconds": 20.0082
+    },
+    {
+      "experiment_id": "20261214_195114_245805_nist_recursive_dense_k4",
+      "strategy": "recursive",
+      "retrieval_method": "dense",
+      "report_path": "experiments/20261214_195114_245805_nist_recursive_dense_k4.json",
+      "indexing_seconds": 208.94723530000192,
+      "total_questions": 50,
+      "retrieval_precision": 0.3104166666666667,
+      "retrieval_recall": 0.85,
+      "retrieval_f1": 0.44333333333333336,
+      "mrr": 0.7354166666666667,
+      "ndcg": 0.764633133148267,
+      "generation_accuracy": 0.175,
+      "citation_accuracy": 0.15,
+      "abstention_rate": 0.5,
+      "unsupported_answer_risk_rate": 0.5,
+      "overall_pass_rate": 0.22,
+      "average_latency_seconds": 25.62142
+    },
+    {
+      "experiment_id": "20261214_200948_276454_nist_recursive_bm25_k4",
+      "strategy": "recursive",
+      "retrieval_method": "bm25",
+      "report_path": "experiments/20261214_200948_276454_nist_recursive_bm25_k4.json",
+      "indexing_seconds": 0.3566034000250511,
+      "total_questions": 50,
+      "retrieval_precision": 0.27708333333333335,
+      "retrieval_recall": 0.85,
+      "retrieval_f1": 0.41333333333333333,
+      "mrr": 0.7895833333333333,
+      "ndcg": 0.8048134016304077,
+      "generation_accuracy": 0.2,
+      "citation_accuracy": 0.175,
+      "abstention_rate": 0.7,
+      "unsupported_answer_risk_rate": 0.3,
+      "overall_pass_rate": 0.26,
+      "average_latency_seconds": 22.27006
+    },
+    {
+      "experiment_id": "20261214_203902_445162_nist_recursive_hybrid_k4",
+      "strategy": "recursive",
+      "retrieval_method": "hybrid",
+      "report_path": "experiments/20261214_203902_445162_nist_recursive_hybrid_k4.json",
+      "indexing_seconds": 328.24896619998617,
+      "total_questions": 50,
+      "retrieval_precision": 0.3333333333333333,
+      "retrieval_recall": 0.95,
+      "retrieval_f1": 0.48083333333333333,
+      "mrr": 0.83125,
+      "ndcg": 0.8605739856947909,
+      "generation_accuracy": 0.2,
+      "citation_accuracy": 0.175,
+      "abstention_rate": 0.6,
+      "unsupported_answer_risk_rate": 0.4,
+      "overall_pass_rate": 0.26,
+      "average_latency_seconds": 28.51088
+    }
+  ],
+  "winners": {
+    "best_retrieval": [
+      {
+        "strategy": "fixed",
+        "retrieval_method": "hybrid",
+        "value": 0.48583333333333334,
+        "experiment_id": "20261214_192623_531079_nist_fixed_hybrid_k4"
+      }
+    ],
+    "best_generation": [
+      {
+        "strategy": "fixed",
+        "retrieval_method": "dense",
+        "value": 0.25,
+        "experiment_id": "20261214_184835_026741_nist_fixed_dense_k4"
+      }
+    ],
+    "best_abstention": [
+      {
+        "strategy": "recursive",
+        "retrieval_method": "bm25",
+        "value": 0.7,
+        "experiment_id": "20261214_200948_276454_nist_recursive_bm25_k4"
+      }
+    ],
+    "best_overall": [
+      {
+        "strategy": "fixed",
+        "retrieval_method": "bm25",
+        "value": 0.28,
+        "experiment_id": "20261214_190606_418023_nist_fixed_bm25_k4"
+      }
+    ],
+    "lowest_unsupported_risk": [
+      {
+        "strategy": "recursive",
+        "retrieval_method": "bm25",
+        "value": 0.3,
+        "experiment_id": "20261214_200948_276454_nist_recursive_bm25_k4"
+      }
+    ],
+    "fastest": [
+      {
+        "strategy": "fixed",
+        "retrieval_method": "hybrid",
+        "value": 20.0082,
+        "experiment_id": "20261214_192623_531079_nist_fixed_hybrid_k4"
+      }
+    ]
+  },
+  "interpretation": [
+    "Best Retrieval: fixed / hybrid (48.58%).",
+    "Best Generation: fixed / dense (25.00%).",
+    "Best Abstention: recursive / bm25 (70.00%).",
+    "Best Overall: fixed / bm25 (28.00%).",
+    "Lowest Unsupported Risk: recursive / bm25 (30.00%).",
+    "Fastest: fixed / hybrid (20.008s)."
+  ],
+  "limitations": [
+    "Winners apply only to the tested configurations and reference labels.",
+    "Generation scores are lexical proxies.",
+    "Sequential timing may be affected by model warm-up."
+  ]
+}
