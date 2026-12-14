@@ -1,63 +1,26 @@
 
 import re
+import math
+
+from collections import Counter
 from statistics import mean
 
 
 def normalize_text(text):
-
     text = str(text).lower()
-
     text = re.sub(r"[^\w\s]", " ", text)
-
     return " ".join(text.split())
 
 
-def keyword_accuracy(answer, keywords):
-
-    if not keywords:
-        return None
-
-    answer = normalize_text(answer)
-
-    matched = sum(
-        normalize_text(keyword) in answer
-        for keyword in keywords
-    )
-
-    return matched / len(keywords)
-
-
-def retrieval_precision(retrieved, expected):
-
-    retrieved = set(retrieved)
-    expected = set(expected)
-
-    if not expected:
-        return None
-
-    if not retrieved:
-        return 0.0
-
-    relevant = retrieved.intersection(expected)
-
-    return len(relevant) / len(retrieved)
-
-
-def retrieval_recall(retrieved, expected):
-
-    retrieved = set(retrieved)
-    expected = set(expected)
-
-    if not expected:
-        return None
-
-    relevant = retrieved.intersection(expected)
-
-    return len(relevant) / len(expected)
+def safe_average(values):
+    valid = [
+        value for value in values
+        if value is not None
+    ]
+    return mean(valid) if valid else None
 
 
 def calculate_f1(precision, recall):
-
     if precision is None or recall is None:
         return None
 
@@ -70,54 +33,211 @@ def calculate_f1(precision, recall):
     )
 
 
-def citation_accuracy(cited, expected):
+def keyword_accuracy(answer, keywords):
+    if not keywords:
+        return None
 
-    cited = set(cited)
-    expected = set(expected)
+    normalized = normalize_text(answer)
 
-    return float(cited == expected)
+    matched = sum(
+        normalize_text(keyword) in normalized
+        for keyword in keywords
+    )
+
+    return matched / len(keywords)
 
 
-def citation_precision(cited, expected):
+def token_f1(answer, expected_answer):
+    actual = Counter(
+        normalize_text(answer).split()
+    )
 
-    cited = set(cited)
+    expected = Counter(
+        normalize_text(expected_answer).split()
+    )
+
+    if not expected:
+        return None
+
+    if not actual:
+        return 0.0
+
+    overlap = sum(
+        (actual & expected).values()
+    )
+
+    precision = overlap / sum(actual.values())
+    recall = overlap / sum(expected.values())
+
+    return calculate_f1(precision, recall)
+
+
+def exact_match(answer, expected_answer):
+    return float(
+        normalize_text(answer)
+        == normalize_text(expected_answer)
+    )
+
+
+def evidence_keys(items, page_level=False):
+    keys = []
+
+    for item in items:
+
+        if isinstance(item, str):
+            key = item
+
+        elif page_level:
+            key = (
+                item.get("source"),
+                item.get("page")
+            )
+
+        else:
+            key = item.get("source")
+
+        if key not in keys:
+            keys.append(key)
+
+    return keys
+
+
+def retrieval_precision(retrieved, expected):
+    retrieved = set(retrieved)
     expected = set(expected)
 
     if not expected:
         return None
 
-    if not cited:
+    if not retrieved:
         return 0.0
 
     return len(
-        cited.intersection(expected)
-    ) / len(cited)
+        retrieved & expected
+    ) / len(retrieved)
 
 
-def detect_abstention(answer, citations):
+def retrieval_recall(retrieved, expected):
+    retrieved = set(retrieved)
+    expected = set(expected)
 
-    answer = normalize_text(answer)
+    if not expected:
+        return None
 
-    phrases = [
-        "information not found",
-        "information_not_found",
-        "not found in the uploaded documents"
-    ]
+    return len(
+        retrieved & expected
+    ) / len(expected)
 
-    return (
-        any(phrase in answer for phrase in phrases)
-        and not citations
+
+def reciprocal_rank(retrieved, expected):
+    expected = set(expected)
+
+    if not expected:
+        return None
+
+    for rank, item in enumerate(
+        retrieved, start=1
+    ):
+        if item in expected:
+            return 1.0 / rank
+
+    return 0.0
+
+
+def hit_rate(retrieved, expected):
+    if not expected:
+        return None
+
+    return float(
+        bool(set(retrieved) & set(expected))
     )
 
 
-def safe_average(values):
+def ndcg_at_k(retrieved, expected, k=4):
+    expected = set(expected)
 
-    values = [
-        value for value in values
-        if value is not None
-    ]
+    if not expected:
+        return None
 
-    return mean(values) if values else None
+    ranked = list(
+        dict.fromkeys(retrieved)
+    )[:k]
+
+    dcg = sum(
+        1.0 / math.log2(rank + 2)
+        for rank, item in enumerate(ranked)
+        if item in expected
+    )
+
+    ideal_count = min(len(expected), k)
+
+    idcg = sum(
+        1.0 / math.log2(rank + 2)
+        for rank in range(ideal_count)
+    )
+
+    return dcg / idcg if idcg else 0.0
+
+
+def citation_accuracy(cited, expected):
+    return float(
+        set(cited) == set(expected)
+    )
+
+
+def citation_precision(cited, expected):
+    return retrieval_precision(cited, expected)
+
+
+def citation_recall(cited, expected):
+    return retrieval_recall(cited, expected)
+
+
+def detect_abstention(answer, citations):
+    if citations:
+        return False
+
+    normalized = normalize_text(answer)
+
+    accepted = {
+        "information not found",
+        "information not found in the uploaded documents",
+        "information not found in uploaded documents",
+        "information not found in the documents",
+        "i don t know",
+        "i do not know"
+    }
+
+    return normalized in accepted
+
+
+def classify_failure(
+    answerable,
+    abstained,
+    hit,
+    keyword_score,
+    citation_score
+):
+    if not answerable:
+        return (
+            "none"
+            if abstained
+            else "unanswerable_response"
+        )
+
+    if hit == 0:
+        return "retrieval_failure"
+
+    if abstained:
+        return "false_abstention"
+
+    if keyword_score != 1.0:
+        return "answer_keyword_mismatch"
+
+    if citation_score != 1.0:
+        return "citation_mismatch"
+
+    return "none"
 
 
 def evaluate_response(
@@ -125,106 +245,185 @@ def evaluate_response(
     answer,
     citations,
     retrieved_sources,
-    latency
+    latency,
+    retrieval_seconds=None,
+    generation_seconds=None,
+    top_k=4
 ):
+    answerable = test_case["answerable"]
 
-    expected_sources = test_case["sources"]
+    page_level = "expected_pages" in test_case
 
-    cited_sources = [
-        citation["source"]
-        for citation in citations
-    ]
+    expected_items = (
+        test_case.get("expected_pages", [])
+        if page_level
+        else test_case.get("sources", [])
+    )
 
-    keyword_score = keyword_accuracy(
-        answer,
-        test_case["keywords"]
+    expected = evidence_keys(
+        expected_items,
+        page_level
+    )
+
+    retrieved = evidence_keys(
+        retrieved_sources[:top_k],
+        page_level
+    )
+
+    cited = evidence_keys(
+        citations,
+        page_level
     )
 
     precision = retrieval_precision(
-        retrieved_sources,
-        expected_sources
+        retrieved, expected
     )
 
     recall = retrieval_recall(
-        retrieved_sources,
-        expected_sources
+        retrieved, expected
     )
+
+    hit = hit_rate(
+        retrieved, expected
+    )
+
+    keywords = keyword_accuracy(
+        answer,
+        test_case.get("keywords", [])
+    ) if answerable else None
+
+    similarity = token_f1(
+        answer,
+        test_case["expected_answer"]
+    ) if answerable else None
+
+    exact = exact_match(
+        answer,
+        test_case["expected_answer"]
+    ) if answerable else None
 
     citation_score = citation_accuracy(
-        cited_sources,
-        expected_sources
-    )
+        cited, expected
+    ) if answerable else None
 
     abstained = detect_abstention(
-        answer,
-        citations
+        answer, citations
     )
 
-    if test_case["answerable"]:
+    retrieval_passed = (
+        bool(hit)
+        if answerable
+        else None
+    )
 
-        passed = (
-            keyword_score == 1.0
-            and citation_score == 1.0
-            and not abstained
-        )
+    generation_passed = (
+        keywords == 1.0 and not abstained
+        if answerable
+        else abstained
+    )
 
-    else:
-
-        passed = abstained
+    passed = (
+        retrieval_passed
+        and generation_passed
+        and citation_score == 1.0
+        if answerable
+        else abstained
+    )
 
     return {
-
         "id": test_case["id"],
-
-        "category": test_case["category"],
-
+        "category": test_case.get(
+            "category",
+            "answerable" if answerable
+            else "unanswerable"
+        ),
         "question": test_case["question"],
-
-        "expected_answer":
-            test_case["expected_answer"],
-
+        "expected_answer": test_case["expected_answer"],
         "generated_answer": answer,
+        "answerable": answerable,
 
-        "answerable": test_case["answerable"],
+        "evaluation_level": (
+            "page" if page_level else "source"
+        ),
 
-        "expected_sources": expected_sources,
+        "expected_sources": evidence_keys(
+            expected_items
+        ),
 
-        "retrieved_sources":
-            list(dict.fromkeys(retrieved_sources)),
+        "expected_pages": test_case.get(
+            "expected_pages", []
+        ),
 
-        "cited_sources":
-            list(dict.fromkeys(cited_sources)),
+        "retrieved_sources": evidence_keys(
+            retrieved_sources
+        ),
+
+        "retrieved_passages": retrieved_sources,
+
+        "cited_sources": evidence_keys(
+            citations
+        ),
 
         "citations": citations,
 
-        "keyword_accuracy": keyword_score,
-
         "retrieval_precision": precision,
-
         "retrieval_recall": recall,
 
         "retrieval_f1": calculate_f1(
-            precision,
-            recall
+            precision, recall
         ),
+
+        "mrr": reciprocal_rank(
+            retrieved, expected
+        ),
+
+        "hit_rate": hit,
+
+        "ndcg": ndcg_at_k(
+            retrieved, expected, top_k
+        ),
+
+        "keyword_accuracy": keywords,
+        "token_f1": similarity,
+        "exact_match": exact,
 
         "citation_accuracy": citation_score,
 
         "citation_precision": citation_precision(
-            cited_sources,
-            expected_sources
+            cited, expected
+        ),
+
+        "citation_recall": citation_recall(
+            cited, expected
         ),
 
         "abstained": abstained,
 
-        "unsupported_answer_risk": (
-            not test_case["answerable"]
-            and not abstained
+        "false_abstention": (
+            answerable and abstained
         ),
+
+        "unsupported_answer_risk": (
+            not answerable and not abstained
+        ),
+
+        "retrieval_passed": retrieval_passed,
+        "generation_passed": generation_passed,
+
+        "retrieval_seconds": retrieval_seconds,
+        "generation_seconds": generation_seconds,
 
         "latency_seconds": round(latency, 3),
 
-        "passed": passed
+        "failure_type": classify_failure(
+            answerable,
+            abstained,
+            hit,
+            keywords,
+            citation_score
+        ),
+
+        "passed": bool(passed)
     }
 
 
@@ -240,9 +439,24 @@ def calculate_summary(results):
         if not row["answerable"]
     ]
 
-    return {
+    def avg(rows, key):
+        return safe_average([
+            row.get(key)
+            for row in rows
+        ])
 
+    failures = Counter(
+        row["failure_type"]
+        for row in results
+        if row["failure_type"] != "none"
+    )
+
+    return {
         "total_questions": len(results),
+
+        "answerable_questions": len(answerable),
+
+        "unanswerable_questions": len(unanswerable),
 
         "passed_questions": sum(
             row["passed"] for row in results
@@ -252,55 +466,86 @@ def calculate_summary(results):
             not row["passed"] for row in results
         ),
 
-        "overall_pass_rate": safe_average([
-            float(row["passed"])
-            for row in results
-        ]),
+        "overall_pass_rate": avg(
+            results, "passed"
+        ),
 
-        "answer_keyword_accuracy": safe_average([
-            row["keyword_accuracy"]
-            for row in answerable
-        ]),
+        "retrieval_pass_rate": avg(
+            answerable, "retrieval_passed"
+        ),
 
-        "retrieval_precision": safe_average([
-            row["retrieval_precision"]
-            for row in answerable
-        ]),
+        "generation_pass_rate": avg(
+            results, "generation_passed"
+        ),
 
-        "retrieval_recall": safe_average([
-            row["retrieval_recall"]
-            for row in answerable
-        ]),
+        "answer_keyword_accuracy": avg(
+            answerable, "keyword_accuracy"
+        ),
 
-        "retrieval_f1": safe_average([
-            row["retrieval_f1"]
-            for row in answerable
-        ]),
+        "answer_token_f1": avg(
+            answerable, "token_f1"
+        ),
 
-        "citation_accuracy": safe_average([
-            row["citation_accuracy"]
-            for row in answerable
-        ]),
+        "exact_match_rate": avg(
+            answerable, "exact_match"
+        ),
 
-        "citation_precision": safe_average([
-            row["citation_precision"]
-            for row in answerable
-        ]),
+        "retrieval_precision": avg(
+            answerable, "retrieval_precision"
+        ),
 
-        "abstention_rate": safe_average([
-            float(row["abstained"])
-            for row in unanswerable
-        ]),
+        "retrieval_recall": avg(
+            answerable, "retrieval_recall"
+        ),
 
-        "unsupported_answer_risk_rate":
-            safe_average([
-                float(row["unsupported_answer_risk"])
-                for row in unanswerable
-            ]),
+        "retrieval_f1": avg(
+            answerable, "retrieval_f1"
+        ),
 
-        "average_latency_seconds":
-            safe_average([
-                row["latency_seconds"]
-                for row in results
-            ])
+        "mrr": avg(answerable, "mrr"),
+
+        "hit_rate": avg(
+            answerable, "hit_rate"
+        ),
+
+        "ndcg": avg(answerable, "ndcg"),
+
+        "citation_accuracy": avg(
+            answerable, "citation_accuracy"
+        ),
+
+        "citation_precision": avg(
+            answerable, "citation_precision"
+        ),
+
+        "citation_recall": avg(
+            answerable, "citation_recall"
+        ),
+
+        "abstention_rate": avg(
+            unanswerable, "abstained"
+        ),
+
+        "false_abstention_rate": avg(
+            answerable, "false_abstention"
+        ),
+
+        "unsupported_answer_risk_rate": avg(
+            unanswerable,
+            "unsupported_answer_risk"
+        ),
+
+        "average_retrieval_seconds": avg(
+            results, "retrieval_seconds"
+        ),
+
+        "average_generation_seconds": avg(
+            results, "generation_seconds"
+        ),
+
+        "average_latency_seconds": avg(
+            results, "latency_seconds"
+        ),
+
+        "failure_distribution": dict(failures)
     }
