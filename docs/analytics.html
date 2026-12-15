@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Insight V2 | Evaluation Intelligence</title>
+
+<style>
+:root {
+    --bg: #070b14;
+    --panel: #101827;
+    --border: #243147;
+    --text: #edf5ff;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --purple: #a78bfa;
+    --green: #34d399;
+    --red: #fb7185;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+body.light {
+    --bg: #eef3f9;
+    --panel: #ffffff;
+    --border: #d5deea;
+    --text: #142033;
+    --muted: #52647b;
+    --accent: #087e9c;
+    --purple: #7854ce;
+    --green: #15805d;
+    --red: #dc3655;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    width: 245px;
+    height: 100vh;
+    padding: 28px 18px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--accent);
+}
+
+.brand span {
+    font-size: 12px;
+    background: #22d3ee18;
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.nav-title {
+    margin: 35px 12px 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 14px;
+    margin: 5px 0;
+    border-radius: 9px;
+    transition: .2s;
+}
+
+nav a:hover {
+    color: var(--accent);
+    background: #22d3ee12;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 32px;
+    max-width: 1900px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    padding: 11px 16px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.primary {
+    background: #0891b2;
+    color: white;
+    border-color: #0891b2;
+}
+
+.hero {
+    padding: 38px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at top right,
+        #22d3ee20, transparent 55%),
+        radial-gradient(ellipse at bottom left,
+        #8b5cf618, transparent 55%),
+        var(--panel);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 49px);
+    margin: 15px 0;
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: 21px;
+    margin: 0 0 20px;
+}
+
+p {
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--muted);
+    border-radius: 50%;
+}
+
+.status.ready .dot {
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.metric {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform .2s, border-color .2s;
+}
+
+.metric:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-value {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 14px 0;
+    color: var(--accent);
+}
+
+.metric-note {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.section {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin: 24px 0;
+    scroll-margin-top: 20px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bar-item {
+    margin: 20px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.track {
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #0891b2, #22d3ee);
+    animation: reveal .8s ease;
+    transform-origin: left;
+}
+
+@keyframes reveal {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.purple {
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+}
+
+.green {
+    background: linear-gradient(90deg, #059669, #34d399);
+}
+
+.red {
+    background: linear-gradient(90deg, #be123c, #fb7185);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+td, th {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #22d3ee08;
+}
+
+.pass {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.fail {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    min-width: 0;
+}
+
+input {
+    flex: 1;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+}
+
+.empty {
+    color: var(--muted);
+    padding: 25px 0;
+    text-align: center;
+}
+
+.report-info {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    background: #22d3ee08;
+    margin: 12px 0;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+dialog {
+    width: min(850px, 94vw);
+    max-height: 85vh;
+    overflow: auto;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+dialog::backdrop {
+    background: #000a;
+    backdrop-filter: blur(5px);
+}
+
+.detail-box {
+    background: var(--bg);
+    padding: 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.detail-title {
+    color: var(--accent);
+    margin-top: 24px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media(max-width: 1150px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    nav a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .metric {
+        padding: 16px;
+    }
+
+    .metric-value {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">RAG Insight <span>V2</span></div>
+    <div class="subtitle">Evaluation Intelligence Platform</div>
+
+    <div class="nav-title">WORKSPACE</div>
+
+    <nav>
+        <a href="#overview">◈ Overview</a>
+        <a href="#retrieval">◎ Retrieval Analytics</a>
+        <a href="#generation">✦ Generation Analytics</a>
+        <a href="#arena">▥ Experiment Arena</a>
+        <a href="#failures">◇ Failure Inspector</a>
+        <a href="#questions">▤ Question Explorer</a>
+        <a href="#interpretation">▧ Evaluation Report</a>
+        <a href="index.html">↗ Original Workspace</a>
+    </nav>
+
+    <div class="nav-title">DEVELOPER</div>
+
+    <div style="padding:12px;font-size:13px;line-height:1.8">
+        Ahmad Muntaja Zubair
+        <div class="subtitle">AgenticX · Project 02</div>
+    </div>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+
+        <div class="status" id="status">
+            <span class="dot"></span>
+            <span id="statusText">Loading benchmark data...</span>
+        </div>
+
+        <div class="actions">
+
+            <button class="btn" id="themeBtn">◐ Theme</button>
+
+            <button class="btn" id="importBtn">Import Report</button>
+
+            <input type="file" id="fileInput"
+                   accept=".json" hidden>
+
+            <button class="btn" id="jsonBtn">Export JSON</button>
+
+            <button class="btn primary" id="csvBtn">Export CSV</button>
+
+        </div>
+
+    </div>
+
+    <section class="hero" id="overview">
+
+        <div class="eyebrow">AGENTICX / PROJECT 02 / RAG EVALUATION</div>
+
+        <h1>Evidence over assumptions.</h1>
+
+        <p>
+            Evaluate retrieval quality, generation performance,
+            citation reliability and system behavior using
+            measurable benchmark evidence.
+        </p>
+
+        <div class="report-info" id="reportInfo"></div>
+
+    </section>
+
+    <div class="grid" id="metrics"></div>
+
+    <div class="two-column">
+
+        <section class="section" id="retrieval">
+
+            <h2>Retrieval Intelligence</h2>
+
+            <p>Performance against annotated relevant evidence.</p>
+
+            <div id="retrievalBars"></div>
+
+        </section>
+
+        <section class="section" id="generation">
+
+            <h2>Generation Intelligence</h2>
+
+            <p>Lexical answer scores, citations and abstention.</p>
+
+            <div id="generationBars"></div>
+
+        </section>
+
+    </div>
+
+    <section class="section" id="arena">
+
+        <h2>Experiment Arena</h2>
+
+        <p>
+            Compare executed retrieval and chunking configurations.
+            No simulated benchmark results.
+        </p>
+
+        <div id="arenaContent"></div>
+
+    </section>
+
+    <section class="section" id="failures">
+
+        <h2>Failure Inspector</h2>
+
+        <div id="failureBars"></div>
+
+    </section>
+
+    <section class="section" id="questions">
+
+        <h2>Question & Evidence Explorer</h2>
+
+        <div class="filters">
+
+            <input id="search" placeholder="Search benchmark questions...">
+
+            <select id="filter">
+
+                <option value="all">All results</option>
+                <option value="pass">Passed</option>
+                <option value="fail">Failed</option>
+                <option value="answerable">Answerable</option>
+                <option value="unanswerable">Unanswerable</option>
+
+            </select>
+
+        </div>
+
+        <div class="report-info" id="resultCount"></div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Question</th>
+                        <th>Retrieval F1</th>
+                        <th>Keyword Score</th>
+                        <th>Latency</th>
+                        <th>Status</th>
+                        <th>Evidence</th>
+                    </tr>
+                </thead>
+
+                <tbody id="questionRows"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="section" id="interpretation">
+
+        <h2>Evaluation Interpretation</h2>
+
+        <div id="interpretationContent"></div>
+
+        <h2 style="margin-top:30px">Methodology & Limitations</h2>
+
+        <div id="limitations"></div>
+
+    </section>
+
+    <footer>
+        RAG Insight V2 · Developed by Ahmad Muntaja Zubair
+        · AgenticX Internship
+    </footer>
+
+</main>
+
+<dialog id="detailDialog">
+
+    <div class="topbar">
+
+        <h2>Evidence Inspector</h2>
+
+        <button class="btn" id="closeDialog">Close ×</button>
+
+    </div>
+
+    <div id="detailContent"></div>
+
+</dialog>
+
+<script>
+
+let report = null;
+let comparison = null;
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function percent(value) {
+    return typeof value === "number" &&
+           Number.isFinite(value)
+        ? (value * 100).toFixed(1) + "%"
+        : "N/A";
+}
+
+function seconds(value) {
+    return typeof value === "number"
+        ? value.toFixed(2) + "s"
+        : "N/A";
+}
+
+function titleCase(value) {
+    return String(value ?? "")
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+async function fetchJSON(path) {
+    const response = await fetch(path, {
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Report unavailable: " + path);
+    }
+
+    return response.json();
+}
+
+function validateReport(data) {
+
+    if (!data ||
+        !data.metrics ||
+        !Array.isArray(data.results)) {
+
+        throw new Error("Invalid evaluation report.");
+    }
+
+    return data;
+}
+
+function metricCard(label, value, note) {
+
+    return `
+        <div class="metric">
+            <div class="metric-label">${escapeHTML(label)}</div>
+            <div class="metric-value">${escapeHTML(value)}</div>
+            <div class="metric-note">${escapeHTML(note)}</div>
+        </div>
+    `;
+}
+
+function bar(label, value, color = "") {
+
+    const valid = typeof value === "number" &&
+                  Number.isFinite(value);
+
+    const width = valid
+        ? Math.max(0, Math.min(100, value * 100))
+        : 0;
+
+    return `
+        <div class="bar-item">
+            <div class="bar-label">
+                <span>${escapeHTML(label)}</span>
+                <strong>${percent(value)}</strong>
+            </div>
+            <div class="track">
+                <div class="fill ${color}"
+                     style="width:${width}%"></div>
+            </div>
+        </div>
+    `;
+}
+
+function renderReport() {
+
+    const m = report.metrics;
+
+    $("status").classList.add("ready");
+
+    $("statusText").textContent =
+        report.is_partial_run
+        ? "Partial benchmark report loaded"
+        : "Saved benchmark report loaded";
+
+    $("reportInfo").textContent = [
+        report.schema_version
+            ? "Schema " + report.schema_version
+            : "Legacy evaluation report",
+        report.dataset,
+        report.strategy,
+        report.retrieval_method,
+        report.generation_model,
+        report.generated_at
+    ].filter(Boolean).join(" · ");
+
+    $("metrics").innerHTML = [
+
+        metricCard(
+            "Benchmark Questions",
+            m.total_questions ?? report.results.length,
+            "Executed test cases"
+        ),
+
+        metricCard(
+            "Retrieval F1",
+            percent(m.retrieval_f1),
+            "Evidence retrieval quality"
+        ),
+
+        metricCard(
+            "Generation Score",
+            percent(m.answer_keyword_accuracy),
+            "Expected keyword coverage"
+        ),
+
+        metricCard(
+            "Overall Pass Rate",
+            percent(m.overall_pass_rate),
+            "Benchmark pass criteria"
+        ),
+
+        metricCard(
+            "Citation Precision",
+            percent(m.citation_precision),
+            "Annotated citation relevance"
+        ),
+
+        metricCard(
+            "Abstention Rate",
+            percent(m.abstention_rate),
+            "Unanswerable questions"
+        ),
+
+        metricCard(
+            "Unsupported Answer Risk",
+            percent(m.unsupported_answer_risk_rate),
+            "Risk proxy, not hallucination rate"
+        ),
+
+        metricCard(
+            "Average Latency",
+            seconds(m.average_latency_seconds),
+            "Recorded response duration"
+        )
+
+    ].join("");
+
+    $("retrievalBars").innerHTML = [
+
+        bar("Precision", m.retrieval_precision),
+        bar("Recall", m.retrieval_recall),
+        bar("F1 Score", m.retrieval_f1),
+        bar("Mean Reciprocal Rank", m.mrr),
+        bar("Hit Rate", m.hit_rate),
+        bar("NDCG", m.ndcg)
+
+    ].join("");
+
+    $("generationBars").innerHTML = [
+
+        bar("Keyword Coverage",
+            m.answer_keyword_accuracy, "purple"),
+
+        bar("Token F1",
+            m.answer_token_f1, "purple"),
+
+        bar("Citation Accuracy",
+            m.citation_accuracy, "purple"),
+
+        bar("Citation Recall",
+            m.citation_recall, "purple"),
+
+        bar("Abstention",
+            m.abstention_rate, "green"),
+
+        bar("Unsupported Answer Risk",
+            m.unsupported_answer_risk_rate, "red")
+
+    ].join("");
+
+    renderFailures();
+    renderQuestions();
+    renderInterpretation();
+}
+
+function renderFailures() {
+
+    const counts = {};
+
+    report.results.forEach(row => {
+
+        if (row.passed) return;
+
+        const key = row.failure_type &&
+                    row.failure_type !== "none"
+            ? row.failure_type
+            : "unclassified_failure";
+
+        counts[key] = (counts[key] || 0) + 1;
+    });
+
+    const total = Object.values(counts)
+        .reduce((a, b) => a + b, 0);
+
+    if (!total) {
+
+        $("failureBars").innerHTML =
+            '<div class="empty">No failed cases recorded.</div>';
+
+        return;
+    }
+
+    $("failureBars").innerHTML =
+        Object.entries(counts)
+            .sort((a, b) => b[1] - a[1])
+            .map(([key, count]) =>
+                bar(
+                    titleCase(key) + " (" + count + ")",
+                    count / total,
+                    "red"
+                )
+            ).join("");
+}
+
+function renderQuestions() {
+
+    if (!report) return;
+
+    const query = $("search").value.toLowerCase();
+    const filter = $("filter").value;
+
+    const rows = report.results
+        .map((row, index) => ({row, index}))
+        .filter(({row}) => {
+
+            const matches = String(row.question ?? "")
+                .toLowerCase().includes(query);
+
+            if (!matches) return false;
+
+            if (filter === "pass") return row.passed === true;
+            if (filter === "fail") return row.passed === false;
+
+            if (filter === "answerable")
+                return row.answerable === true;
+
+            if (filter === "unanswerable")
+                return row.answerable === false;
+
+            return true;
+        });
+
+    $("resultCount").textContent =
+        rows.length + " of " +
+        report.results.length + " results";
+
+    $("questionRows").innerHTML = rows.map(({row, index}) => `
+
+        <tr>
+
+            <td>${escapeHTML(row.id)}</td>
+
+            <td>${escapeHTML(row.question)}</td>
+
+            <td>${percent(row.retrieval_f1)}</td>
+
+            <td>${percent(row.keyword_accuracy)}</td>
+
+            <td>${seconds(row.latency_seconds)}</td>
+
+            <td class="${row.passed ? "pass" : "fail"}">
+                ${row.passed ? "PASS" : "FAIL"}
+            </td>
+
+            <td>
+                <button class="btn" data-question="${index}">
+                    Inspect
+                </button>
+            </td>
+
+        </tr>
+
+    `).join("");
+}
+
+function detailBlock(label, value) {
+
+    return `
+        <div class="detail-title">${escapeHTML(label)}</div>
+        <div class="detail-box">${escapeHTML(value)}</div>
+    `;
+}
+
+function inspectQuestion(index) {
+
+    const row = report.results[index];
+
+    if (!row) return;
+
+    let html = [
+
+        detailBlock("Question", row.question),
+
+        detailBlock("Expected Answer", row.expected_answer),
+
+        detailBlock("Generated Answer", row.generated_answer),
+
+        detailBlock(
+            "Primary Failure",
+            titleCase(row.failure_type ?? "Not recorded")
+        ),
+
+        detailBlock(
+            "Expected Evidence",
+            JSON.stringify(
+                row.expected_pages?.length
+                    ? row.expected_pages
+                    : row.expected_sources ?? [],
+                null, 2
+            )
+        )
+
+    ].join("");
+
+    const passages = row.retrieved_passages ?? [];
+
+    html += '<h2 style="margin-top:28px">Retrieved Passages</h2>';
+
+    if (!passages.length) {
+        html += detailBlock(
+            "Evidence",
+            "Detailed passages unavailable in this report."
+        );
+    }
+
+    passages.forEach((item, i) => {
+
+        html += detailBlock(
+            "Rank " + (i + 1),
+            typeof item === "string"
+                ? item
+                : [
+                    "Source: " + (item.source ?? "N/A"),
+                    "Page: " + (item.page ?? "N/A"),
+                    "Score: " + (item.score ?? "N/A"),
+                    "",
+                    item.text ?? item.passage ?? ""
+                ].join("\n")
+        );
+    });
+
+    html += '<h2 style="margin-top:28px">Citations</h2>';
+
+    (row.citations ?? []).forEach((item, i) => {
+
+        html += detailBlock(
+            "Citation " + (i + 1),
+            JSON.stringify(item, null, 2)
+        );
+    });
+
+    $("detailContent").innerHTML = html;
+
+    $("detailDialog").showModal();
+}
+
+function renderArena() {
+
+    if (!comparison ||
+        !Array.isArray(comparison.experiments) ||
+        !comparison.experiments.length) {
+
+        $("arenaContent").innerHTML = `
+            <div class="empty">
+                No multi-configuration comparison report available.
+                Existing individual benchmark results remain accessible.
+            </div>
+        `;
+
+        return;
+    }
+
+    $("arenaContent").innerHTML = `
+
+        <div class="report-info">
+            ${escapeHTML(comparison.total_experiments)}
+            experiments ·
+            ${escapeHTML(comparison.total_evaluations)}
+            evaluations
+            ${comparison.is_partial_run ? " · Partial run" : ""}
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Chunking</th>
+                        <th>Retrieval</th>
+                        <th>F1</th>
+                        <th>MRR</th>
+                        <th>Generation</th>
+                        <th>Abstention</th>
+                        <th>Latency</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${comparison.experiments.map((row, index) => `
+
+                        <tr>
+
+                            <td>${escapeHTML(titleCase(row.strategy))}</td>
+
+                            <td>${escapeHTML(titleCase(row.retrieval_method))}</td>
+
+                            <td>${percent(row.retrieval_f1)}</td>
+
+                            <td>${percent(row.mrr)}</td>
+
+                            <td>${percent(row.generation_accuracy)}</td>
+
+                            <td>${percent(row.abstention_rate)}</td>
+
+                            <td>${seconds(row.average_latency_seconds)}</td>
+
+                            <td>
+                                <button class="btn" data-experiment="${index}">
+                                    Open
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    `).join("")}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        ${(comparison.interpretation ?? []).map(line =>
+            `<div class="note">${escapeHTML(line)}</div>`
+        ).join("")}
+
+    `;
+}
+
+async function openExperiment(index) {
+
+    const row = comparison.experiments[index];
+
+    if (!row) return;
+
+    const path = row.report_path;
+
+    if (typeof path !== "string" ||
+        !/^experiments\/[\w.-]+\.json$/.test(path)) {
+
+        alert("Invalid experiment report path.");
+        return;
+    }
+
+    try {
+
+        report = validateReport(
+            await fetchJSON("assets/" + path)
+        );
+
+        renderReport();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+
+        alert(error.message);
+    }
+}
+
+function renderInterpretation() {
+
+    const m = report.metrics;
+
+    const lines = report.interpretation ?? [
+
+        "Retrieval F1: " + percent(m.retrieval_f1) +
+        " against the annotated relevant evidence.",
+
+        "Generation keyword coverage: " +
+        percent(m.answer_keyword_accuracy) +
+        ". This is a lexical proxy, not factual verification.",
+
+        "Abstention rate: " + percent(m.abstention_rate) +
+        " on deliberately unanswerable questions."
+
+    ];
+
+    $("interpretationContent").innerHTML =
+        lines.map(line =>
+            `<div class="note">${escapeHTML(line)}</div>`
+        ).join("");
+
+    const limits = report.limitations ?? [
+
+        "Scores depend on the benchmark dataset and reference labels.",
+
+        "Keyword matching does not establish factual correctness.",
+
+        "Citation validity does not prove factual entailment.",
+
+        "Unsupported answer risk is not a verified hallucination rate.",
+
+        "Latency depends on the execution environment."
+
+    ];
+
+    $("limitations").innerHTML = limits.map(line =>
+        `<div class="note">${escapeHTML(line)}</div>`
+    ).join("");
+}
+
+function download(filename, content, type) {
+
+    const blob = new Blob([content], {type});
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportJSON() {
+
+    if (!report) {
+        alert("No report loaded.");
+        return;
+    }
+
+    download(
+        "rag-insight-report.json",
+        JSON.stringify(report, null, 2),
+        "application/json"
+    );
+}
+
+function exportCSV() {
+
+    if (!report) {
+        alert("No report loaded.");
+        return;
+    }
+
+    const fields = [
+
+        "id",
+        "question",
+        "answerable",
+        "expected_answer",
+        "generated_answer",
+        "retrieval_precision",
+        "retrieval_recall",
+        "retrieval_f1",
+        "mrr",
+        "ndcg",
+        "keyword_accuracy",
+        "token_f1",
+        "citation_precision",
+        "abstained",
+        "failure_type",
+        "latency_seconds",
+        "passed"
+
+    ];
+
+    const cell = value => {
+
+        let text = String(value ?? "");
+
+        if (/^[=+\-@\t\r]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return '"' + text.replace(/"/g, '""') + '"';
+    };
+
+    const csv = [
+
+        fields.join(","),
+
+        ...report.results.map(row =>
+            fields.map(field => cell(row[field])).join(",")
+        )
+
+    ].join("\n");
+
+    download(
+        "rag-insight-results.csv",
+        "\uFEFF" + csv,
+        "text/csv;charset=utf-8"
+    );
+}
+
+$("search").addEventListener("input", renderQuestions);
+
+$("filter").addEventListener("change", renderQuestions);
+
+$("themeBtn").addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "rag-insight-theme",
+        document.body.classList.contains("light")
+            ? "light" : "dark"
+    );
+});
+
+if (localStorage.getItem("rag-insight-theme") === "light") {
+    document.body.classList.add("light");
+}
+
+$("importBtn").addEventListener("click", () =>
+    $("fileInput").click()
+);
+
+$("fileInput").addEventListener("change", async event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        const data = JSON.parse(await file.text());
+
+        if (Array.isArray(data.experiments)) {
+
+            comparison = data;
+            renderArena();
+
+        } else {
+
+            report = validateReport(data);
+            renderReport();
+        }
+
+    } catch (error) {
+
+        alert("Unable to import report: " + error.message);
+    }
+
+    event.target.value = "";
+});
+
+$("jsonBtn").addEventListener("click", exportJSON);
+
+$("csvBtn").addEventListener("click", exportCSV);
+
+$("closeDialog").addEventListener("click", () =>
+    $("detailDialog").close()
+);
+
+document.addEventListener("click", event => {
+
+    const question = event.target.closest("[data-question]");
+
+    if (question) {
+        inspectQuestion(Number(question.dataset.question));
+    }
+
+    const experiment = event.target.closest("[data-experiment]");
+
+    if (experiment) {
+        openExperiment(Number(experiment.dataset.experiment));
+    }
+});
+
+async function initialize() {
+
+    try {
+
+        report = validateReport(
+            await fetchJSON("assets/evaluation_report.json")
+        );
+
+        renderReport();
+
+    } catch (error) {
+
+        $("statusText").textContent =
+            "No saved report loaded. Import a JSON report.";
+
+        $("metrics").innerHTML = metricCard(
+            "Benchmark Status",
+            "N/A",
+            "Actual report required"
+        );
+    }
+
+    try {
+
+        comparison = await fetchJSON(
+            "assets/experiment_comparison.json"
+        );
+
+    } catch {
+
+        comparison = null;
+    }
+
+    renderArena();
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
