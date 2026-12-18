@@ -1,6 +1,15 @@
 # RAG Insight — RAG Evaluation Suite
 
-An AI-powered evaluation platform designed to analyze and benchmark Retrieval-Augmented Generation (RAG) systems.
+[Open the dashboard](https://ahmadmuntaja975-ops.github.io/RAG-Insight/) · [Document search project](https://github.com/ahmadmuntaja975-ops/DocuMind-Ai)
+
+Use 50 questions to check whether a retrieval-augmented generation (RAG) system finds the right passages, answers from them and cites its sources.
+
+## Reading a report
+
+1. Start with retrieval recall. A missed source page can explain why an answer lacks evidence.
+2. Check citation precision alongside keyword accuracy. An answer can contain the expected words and still point to the wrong page.
+3. Review unanswered questions separately. Abstaining makes sense when the documents lack the answer.
+4. Compare response times on similar hardware before choosing a configuration.
 
 Developed by **Ahmad Muntaja Zubair** as Internship Project 02 at **AgenticX**.
 
